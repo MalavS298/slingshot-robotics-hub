@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { decodeAchievements, sponsorshipTiers, teamMembers } from "@/components/site";
+import { decodeAchievements, socialLinks, sponsorshipTiers, teamMembers } from "@/components/site";
 
 describe("Team members", () => {
   it("lists all 16 members with only their assigned team category", () => {
@@ -38,6 +38,16 @@ describe("Sponsorship tiers", () => {
       price: "$700+",
       benefits: [true, true, true, true],
     });
+  });
+});
+
+describe("Follow Us links", () => {
+  it("links to the team Instagram instead of FIRST Inspires", () => {
+    expect(socialLinks).toEqual([
+      { label: "FTC Scout", href: "https://ftcscout.org/teams/20240" },
+      { label: "Instagram", href: "https://www.instagram.com/slingshot20240ftc/" },
+    ]);
+    expect(socialLinks.some((link) => link.href.includes("firstinspires"))).toBe(false);
   });
 });
 

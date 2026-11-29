@@ -352,6 +352,11 @@ export function Team() {
   );
 }
 
+export const socialLinks = [
+  { label: "FTC Scout", href: "https://ftcscout.org/teams/20240" },
+  { label: "Instagram", href: "https://www.instagram.com/slingshot20240ftc/" },
+];
+
 export function Contact() {
   return (
     <Section id="contact">
@@ -366,8 +371,9 @@ export function Contact() {
           <hr className="my-6" />
           <p className="text-sm text-muted-foreground">Follow Us</p>
           <div className="mt-3 flex gap-3">
-            <a href="https://ftcscout.org/teams/20240" target="_blank" rel="noreferrer" className="rounded-lg bg-muted px-3 py-2 text-sm text-foreground hover:bg-glow hover:text-accent-foreground">FTC Scout</a>
-            <a href="https://www.firstinspires.org" target="_blank" rel="noreferrer" className="rounded-lg bg-muted px-3 py-2 text-sm text-foreground hover:bg-glow hover:text-accent-foreground">FIRST Inspires</a>
+            {socialLinks.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="rounded-lg bg-muted px-3 py-2 text-sm text-foreground hover:bg-glow hover:text-accent-foreground">{link.label}</a>
+            ))}
           </div>
         </div>
         <div className="flex flex-col justify-center rounded-2xl bg-primary p-8 text-primary-foreground shadow-md">
