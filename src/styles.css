@@ -234,6 +234,8 @@
 .tier-orange { background: linear-gradient(90deg, oklch(0.68 0.18 50 / 0.55), transparent 75%); }
 .tier-silver { background: linear-gradient(90deg, oklch(0.8 0.01 280 / 0.45), transparent 75%); }
 .tier-amethyst { background: linear-gradient(90deg, oklch(0.6 0.2 305 / 0.6), transparent 75%); }
+.social-ftc { background: linear-gradient(135deg, oklch(0.63 0.11 195), oklch(0.33 0.07 205)); }
+.social-instagram { background: linear-gradient(135deg, oklch(0.6 0.24 350), oklch(0.72 0.19 30) 55%, oklch(0.85 0.16 95)); }
 @media (prefers-reduced-motion: reduce) { .hero-grid { transform: none; } }
 
 .robot-assembly { transition: transform 180ms ease-out; will-change: transform; }

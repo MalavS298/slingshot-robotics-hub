@@ -44,8 +44,8 @@ describe("Sponsorship tiers", () => {
 describe("Follow Us links", () => {
   it("links to the team Instagram instead of FIRST Inspires", () => {
     expect(socialLinks).toEqual([
-      { label: "FTC Scout", href: "https://ftcscout.org/teams/20240" },
-      { label: "Instagram", href: "https://www.instagram.com/slingshot20240ftc/" },
+      { label: "FTC Scout", href: "https://ftcscout.org/teams/20240", className: "social-ftc", icon: "ftc-scout" },
+      { label: "Instagram", href: "https://www.instagram.com/slingshot20240ftc/", className: "social-instagram", icon: "instagram" },
     ]);
     expect(socialLinks.some((link) => link.href.includes("firstinspires"))).toBe(false);
   });

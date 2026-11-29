@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Check, Heart, Users, Lightbulb, Target, Mail, MapPin, ChevronDown, Crown, Medal, Sparkles, Trophy, type LucideIcon } from "lucide-react";
+import { Check, Heart, Users, Lightbulb, Target, Mail, MapPin, ChevronDown, Crown, Medal, Sparkles, Trophy, Instagram, type LucideIcon } from "lucide-react";
 import { RobotExplorer } from "@/components/robot-explorer";
 
 import saanviPhoto from "@/assets/team/saanvi.png.asset.json";
@@ -19,6 +19,7 @@ import evanPhoto from "@/assets/team/evan.png.asset.json";
 import ethanPhoto from "@/assets/team/ethan.png.asset.json";
 import daiwikPhoto from "@/assets/team/daiwik.png.asset.json";
 import srivanthPhoto from "@/assets/team/srivanth.png.asset.json";
+import ftcScoutLogo from "@/assets/ftc-scout-glyph.png.asset.json";
 
 const nav = [
   { to: "/", hash: "about", label: "About" },
@@ -353,8 +354,8 @@ export function Team() {
 }
 
 export const socialLinks = [
-  { label: "FTC Scout", href: "https://ftcscout.org/teams/20240" },
-  { label: "Instagram", href: "https://www.instagram.com/slingshot20240ftc/" },
+  { label: "FTC Scout", href: "https://ftcscout.org/teams/20240", className: "social-ftc", icon: "ftc-scout" },
+  { label: "Instagram", href: "https://www.instagram.com/slingshot20240ftc/", className: "social-instagram", icon: "instagram" },
 ];
 
 export function Contact() {
@@ -370,9 +371,16 @@ export function Contact() {
           </div>
           <hr className="my-6" />
           <p className="text-sm text-muted-foreground">Follow Us</p>
-          <div className="mt-3 flex gap-3">
+          <div className="mt-3 flex flex-wrap gap-3">
             {socialLinks.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="rounded-lg bg-muted px-3 py-2 text-sm text-foreground hover:bg-glow hover:text-accent-foreground">{link.label}</a>
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold text-primary-foreground shadow-md transition hover:brightness-110 ${link.className}`}>
+                {link.icon === "ftc-scout" ? (
+                  <img src={ftcScoutLogo.url} alt="" className="h-4 w-auto" />
+                ) : (
+                  <Instagram className="h-4 w-4" />
+                )}
+                {link.label}
+              </a>
             ))}
           </div>
         </div>
