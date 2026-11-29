@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { sponsorshipTiers, teamMembers } from "@/components/site";
+import { decodeAchievements, sponsorshipTiers, teamMembers } from "@/components/site";
 
 describe("Team members", () => {
   it("lists all 16 members with only their assigned team category", () => {
@@ -38,5 +38,35 @@ describe("Sponsorship tiers", () => {
       price: "$700+",
       benefits: [true, true, true, true],
     });
+  });
+});
+
+describe("DECODE season achievements", () => {
+  it("shows every award the team earned with the DECODE robot", () => {
+    expect(decodeAchievements.map((achievement) => achievement.name)).toEqual([
+      "Inspire Award",
+      "Winning Alliance Captain",
+      "Division Finalist Alliance",
+      "Think Award",
+      "FIRST Leadership Award",
+      "2026 FIRST Worlds Championship",
+    ]);
+  });
+
+  it.each([
+    ["Inspire Award", "2nd Place", "Qualifier"],
+    ["Division Finalist Alliance", "1st Pick", "Regionals"],
+    ["Think Award", "2nd Place", "Regionals"],
+    ["FIRST Leadership Award", "Finalist · Arhaan Jafri", "Regionals"],
+  ])("shows %s as %s at %s", (name, detail, where) => {
+    expect(decodeAchievements.find((achievement) => achievement.name === name)).toMatchObject({ detail, where });
+  });
+
+  it("lists Winning Alliance Captain as a qualifier result", () => {
+    expect(decodeAchievements.find((achievement) => achievement.name === "Winning Alliance Captain")).toMatchObject({ where: "Qualifier" });
+  });
+
+  it("shows the 2026 FIRST Worlds Championship as a worlds result", () => {
+    expect(decodeAchievements.find((achievement) => achievement.name === "2026 FIRST Worlds Championship")).toMatchObject({ where: "Worlds" });
   });
 });

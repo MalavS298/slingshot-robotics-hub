@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Crosshair, Minus, Plus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import biobuzzImage from "@/assets/robot-side-right-clean.png.asset.json";
@@ -31,7 +31,7 @@ export const robotConfigs: Record<"biobuzz" | "decode", RobotConfig> = {
   },
 };
 
-export function RobotExplorer({ robot = "biobuzz" }: { robot?: "biobuzz" | "decode" }) {
+export function RobotExplorer({ robot = "biobuzz", children }: { robot?: "biobuzz" | "decode"; children?: ReactNode }) {
   const config = robotConfigs[robot];
   const filterId = `robot-holo-${useId().replace(/:/g, "")}`;
   const [selectedId, setSelectedId] = useState(robot === "biobuzz" ? "turret" : "intake");
@@ -113,6 +113,7 @@ export function RobotExplorer({ robot = "biobuzz" }: { robot?: "biobuzz" | "deco
           </div>
         </aside>
       </div>
+      {children}
     </div>
   );
 }

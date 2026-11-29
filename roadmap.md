@@ -13,3 +13,4 @@
 - [x] Add BIOBUZZ callouts for the ball blocker and its square lights.
 - [x] Remove the LED Matrix callout from DECODE.
 - [x] Verify the updated robot explorers on desktop and mobile.
+- [x] Add DECODE season achievements under the robot card.

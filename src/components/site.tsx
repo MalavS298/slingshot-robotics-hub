@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Check, Heart, Users, Lightbulb, Target, Mail, MapPin, ChevronDown } from "lucide-react";
+import { Check, Heart, Users, Lightbulb, Target, Mail, MapPin, ChevronDown, Crown, Medal, Sparkles, Trophy, type LucideIcon } from "lucide-react";
 import { RobotExplorer } from "@/components/robot-explorer";
 
 import saanviPhoto from "@/assets/team/saanvi.png.asset.json";
@@ -156,11 +156,43 @@ export function Robot() {
   );
 }
 
+type Achievement = { icon: LucideIcon; name: string; detail?: string; where: string; featured?: boolean };
+
+export const decodeAchievements: Achievement[] = [
+  { icon: Sparkles, name: "Inspire Award", detail: "2nd Place", where: "Qualifier" },
+  { icon: Crown, name: "Winning Alliance Captain", where: "Qualifier" },
+  { icon: Medal, name: "Division Finalist Alliance", detail: "1st Pick", where: "Regionals" },
+  { icon: Lightbulb, name: "Think Award", detail: "2nd Place", where: "Regionals" },
+  { icon: Heart, name: "FIRST Leadership Award", detail: "Finalist · Arhaan Jafri", where: "Regionals" },
+  { icon: Trophy, name: "2026 FIRST Worlds Championship", where: "Worlds", featured: true },
+];
+
 export function PastSeasons() {
   return (
     <Section alt>
       <SectionHead title="Past" accent="Seasons" sub="DECODE · 2025–2026 Season" />
-      <RobotExplorer robot="decode" />
+      <RobotExplorer robot="decode">
+        <div className="border-t border-primary/20 px-5 py-6 sm:px-7 sm:py-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Season highlights <span className="text-glow">/ awards</span></p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-glow">DECODE · 2025–26</p>
+          </div>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {decodeAchievements.map((achievement) => (
+              <li key={achievement.name} className={`rounded-2xl border p-4 ${achievement.featured ? "border-transparent bg-hero text-primary-foreground" : "border-primary/20 bg-background/45"}`}>
+                <div className="flex items-center gap-3">
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${achievement.featured ? "bg-primary-foreground/15" : "bg-accent text-accent-foreground"}`}><achievement.icon className="h-4 w-4" /></span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-sm font-bold leading-snug">{achievement.name}</h3>
+                    {achievement.detail && <p className={`text-xs ${achievement.featured ? "opacity-80" : "text-glow"}`}>{achievement.detail}</p>}
+                  </div>
+                </div>
+                <p className={`mt-3 font-mono text-[10px] uppercase tracking-[0.18em] ${achievement.featured ? "opacity-70" : "text-muted-foreground"}`}>{achievement.where}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </RobotExplorer>
     </Section>
   );
 }
