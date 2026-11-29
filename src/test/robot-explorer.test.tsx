@@ -29,8 +29,11 @@ describe("Single-view robot explorers", () => {
       expect(button).toHaveAttribute("aria-pressed", "true");
     }
   });
-  it("includes exactly the five supplied DECODE systems", () => {
-    expect(robotConfigs.decode.features.map((feature) => feature.name)).toEqual(["Intake", "Mecanum Drivetrain", "Custom Ball Blocker", "LED Matrix", "Shooter"]);
+  it("includes the BIOBUZZ ball blocker and its square lights", () => {
+    expect(robotConfigs.biobuzz.features.map((feature) => feature.name)).toEqual(["Mecanum Drivetrain", "Turret", "Deployable Ramp", "Butterfly Drivetrain", "Intake + Transfer", "Ball Blocker", "Ball Blocker Lights"]);
+  });
+  it("includes exactly the four current DECODE systems without the LED Matrix", () => {
+    expect(robotConfigs.decode.features.map((feature) => feature.name)).toEqual(["Intake", "Mecanum Drivetrain", "Custom Ball Blocker", "Shooter"]);
   });
   it("selects each DECODE system independently", () => {
     render(<RobotExplorer robot="decode" />);

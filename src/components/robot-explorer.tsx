@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Crosshair, Minus, Plus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import biobuzzImage from "@/assets/robot-side-right.webp.asset.json";
+import biobuzzImage from "@/assets/robot-side-right-clean.png.asset.json";
 import decodeImage from "@/assets/decode-robot.png.asset.json";
 
 type Feature = { id: string; name: string; short: string; description: string; x: number; y: number };
@@ -16,6 +16,8 @@ export const robotConfigs: Record<"biobuzz" | "decode", RobotConfig> = {
       { id: "ramp", name: "Deployable Ramp", short: "Ramp", description: "Deployable ramp to intake from flowers.", x: 28, y: 68 },
       { id: "butterfly", name: "Butterfly Drivetrain", short: "Butterfly", description: "Butterfly drivetrain, also on the bottom.", x: 50, y: 84 },
       { id: "intake", name: "Intake + Transfer", short: "Intake", description: "Intake and transfer move game pieces into the robot.", x: 38, y: 60 },
+      { id: "blocker", name: "Ball Blocker", short: "Ball Blocker", description: "The ball blocker sits on top of the robot.", x: 67, y: 20 },
+      { id: "blocker-lights", name: "Ball Blocker Lights", short: "Blocker Lights", description: "Square lights on the ball blocker.", x: 79, y: 34 },
     ],
   },
   decode: {
@@ -24,7 +26,6 @@ export const robotConfigs: Record<"biobuzz" | "decode", RobotConfig> = {
       { id: "intake", name: "Intake", short: "Intake", description: "The intake collects game pieces into the robot.", x: 36, y: 71 },
       { id: "drivetrain", name: "Mecanum Drivetrain", short: "Mecanum", description: "Mecanum wheels power the robot's driving.", x: 66, y: 83 },
       { id: "blocker", name: "Custom Ball Blocker", short: "Ball Blocker", description: "Custom ball blocker on the top.", x: 55, y: 22 },
-      { id: "matrix", name: "LED Matrix", short: "LED Matrix", description: "The LED matrix communicates information.", x: 67, y: 62 },
       { id: "shooter", name: "Shooter", short: "Shooter", description: "The shooter launches game pieces.", x: 52, y: 40 },
     ],
   },

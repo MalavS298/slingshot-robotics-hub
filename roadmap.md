@@ -9,3 +9,7 @@
 - [x] Inspect the reference and prepare all six robot images as transparent cutouts.
 - [x] Build and verify the draggable robot viewer with selectable feature callouts.
 - [x] Replace the temporary feature names and descriptions when the user sends exact wording.
+- [x] Remove the stray white line from the BIOBUZZ robot view.
+- [x] Add BIOBUZZ callouts for the ball blocker and its square lights.
+- [x] Remove the LED Matrix callout from DECODE.
+- [x] Verify the updated robot explorers on desktop and mobile.
