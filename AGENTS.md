@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep current and past robots in one configurable, single-image explorer with shared pan, zoom, and callout behavior so both sections stay consistent.
+- Render season achievements from one season-indexed collection on the dedicated Awards route, separate from robot explorers, to keep award records consistent.

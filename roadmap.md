@@ -1,5 +1,9 @@
 # Tasks
 
+- [x] Create an Awards page for DECODE, INTO THE DEEP, and CENTERSTAGE.
+- [x] Add Awards to navigation and remove awards from the Past Seasons card.
+- [x] Verify award results and navigation on desktop and mobile.
+
 - [x] Simplify BIOBUZZ to the selected single view with selectable callouts.
 - [x] Give DECODE the same viewer using the new robot image.
 - [x] Use the five supplied DECODE systems: Intake, Mecanum Drivetrain, Custom Ball Blocker, LED Matrix, Shooter.

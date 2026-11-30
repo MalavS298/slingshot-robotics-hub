@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { decodeAchievements, socialLinks, sponsorshipTiers, teamMembers } from "@/components/site";
+import { awardSeasons, decodeAchievements, socialLinks, sponsorshipTiers, teamMembers } from "@/components/site";
 
 describe("Team members", () => {
   it("lists all 16 members with only their assigned team category", () => {
@@ -78,5 +78,29 @@ describe("DECODE season achievements", () => {
 
   it("shows the 2026 FIRST Worlds Championship as a worlds result", () => {
     expect(decodeAchievements.find((achievement) => achievement.name === "2026 FIRST Worlds Championship")).toMatchObject({ where: "Worlds" });
+  });
+});
+
+describe("Awards by season", () => {
+  it("groups all three seasons with their correct years", () => {
+    expect(awardSeasons.map(({ name, years }) => ({ name, years }))).toEqual([
+      { name: "DECODE", years: "2025–2026" },
+      { name: "INTO THE DEEP", years: "2024–2025" },
+      { name: "CENTERSTAGE", years: "2023–2024" },
+    ]);
+    expect(awardSeasons.find((season) => season.name === "DECODE")?.achievements).toEqual(decodeAchievements);
+  });
+
+  it.each([
+    ["INTO THE DEEP", "Inspire Award", "Winner", "Qualifiers"],
+    ["INTO THE DEEP", "Winning Alliance", "1st Pick", "Qualifiers"],
+    ["CENTERSTAGE", "Finalist Alliance", "2nd Pick", "Qualifiers"],
+    ["CENTERSTAGE", "Think Award", "3rd Place", "Semi-Areas"],
+  ])("records %s: %s, %s at %s", (seasonName, name, detail, where) => {
+    expect(awardSeasons.find((season) => season.name === seasonName)?.achievements.find((award) => award.name === name)).toMatchObject({ detail, where });
+  });
+
+  it("records INTO THE DEEP's Finalist Alliance Captain at Texas UIL States", () => {
+    expect(awardSeasons.find((season) => season.name === "INTO THE DEEP")?.achievements.find((award) => award.name === "Finalist Alliance Captain")).toMatchObject({ where: "Texas UIL States" });
   });
 });

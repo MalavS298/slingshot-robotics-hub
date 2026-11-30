@@ -25,6 +25,7 @@ const nav = [
   { to: "/", hash: "about", label: "About" },
   { to: "/", hash: "robot", label: "Robot" },
   { to: "/past-seasons", hash: "", label: "Past Seasons" },
+  { to: "/awards", hash: "", label: "Awards" },
   { to: "/outreach", hash: "", label: "Outreach" },
   { to: "/sponsorship", hash: "", label: "Sponsorship" },
   { to: "/team", hash: "", label: "Team" },
@@ -168,32 +169,59 @@ export const decodeAchievements: Achievement[] = [
   { icon: Trophy, name: "2026 FIRST Worlds Championship", where: "Worlds", featured: true },
 ];
 
+export const awardSeasons: { name: string; years: string; achievements: Achievement[] }[] = [
+  { name: "DECODE", years: "2025–2026", achievements: decodeAchievements },
+  { name: "INTO THE DEEP", years: "2024–2025", achievements: [
+    { icon: Sparkles, name: "Inspire Award", detail: "Winner", where: "Qualifiers" },
+    { icon: Crown, name: "Winning Alliance", detail: "1st Pick", where: "Qualifiers" },
+    { icon: Medal, name: "Finalist Alliance Captain", where: "Texas UIL States" },
+  ] },
+  { name: "CENTERSTAGE", years: "2023–2024", achievements: [
+    { icon: Medal, name: "Finalist Alliance", detail: "2nd Pick", where: "Qualifiers" },
+    { icon: Lightbulb, name: "Think Award", detail: "3rd Place", where: "Semi-Areas" },
+  ] },
+];
+
+export function Awards() {
+  return (
+    <Section alt>
+      <div className="mx-auto mb-12 max-w-2xl text-center">
+        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-glow">Slingshot #20240</p>
+        <h1 className="font-display text-4xl font-bold md:text-5xl">Our <span className="text-glow">Awards</span></h1>
+      </div>
+      <div className="space-y-14">
+        {awardSeasons.map((season) => (
+          <section key={season.name} aria-label={`${season.name} awards`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-primary/30 pb-4">
+              <h2 className="font-display text-2xl font-bold">{season.name}</h2>
+              <p className="font-mono text-sm text-glow">{season.years} Season</p>
+            </div>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {season.achievements.map((achievement) => (
+                <li key={achievement.name} className={`rounded-lg border p-5 ${achievement.featured ? "border-primary bg-hero text-primary-foreground" : "border-primary/20 bg-card"}`}>
+                  <div className="flex items-start gap-3">
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${achievement.featured ? "bg-primary-foreground/15" : "bg-accent text-accent-foreground"}`}><achievement.icon className="h-5 w-5" aria-hidden="true" /></span>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-sm font-bold leading-snug">{achievement.name}</h3>
+                      {achievement.detail && <p className="mt-1 text-sm text-glow">{achievement.detail}</p>}
+                    </div>
+                  </div>
+                  <p className="mt-5 font-mono text-xs uppercase tracking-wide text-muted-foreground">{achievement.where}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export function PastSeasons() {
   return (
     <Section alt>
       <SectionHead title="Past" accent="Seasons" sub="DECODE · 2025–2026 Season" />
-      <RobotExplorer robot="decode">
-        <div className="border-t border-primary/20 px-5 py-6 sm:px-7 sm:py-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Season highlights <span className="text-glow">/ awards</span></p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-glow">DECODE · 2025–26</p>
-          </div>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {decodeAchievements.map((achievement) => (
-              <li key={achievement.name} className={`rounded-2xl border p-4 ${achievement.featured ? "border-transparent bg-hero text-primary-foreground" : "border-primary/20 bg-background/45"}`}>
-                <div className="flex items-center gap-3">
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${achievement.featured ? "bg-primary-foreground/15" : "bg-accent text-accent-foreground"}`}><achievement.icon className="h-4 w-4" /></span>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-sm font-bold leading-snug">{achievement.name}</h3>
-                    {achievement.detail && <p className={`text-xs ${achievement.featured ? "opacity-80" : "text-glow"}`}>{achievement.detail}</p>}
-                  </div>
-                </div>
-                <p className={`mt-3 font-mono text-[10px] uppercase tracking-[0.18em] ${achievement.featured ? "opacity-70" : "text-muted-foreground"}`}>{achievement.where}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </RobotExplorer>
+      <RobotExplorer robot="decode" />
     </Section>
   );
 }
