@@ -226,26 +226,21 @@ export function PastSeasons() {
   );
 }
 
-function OrangeList({ items }: { items: string[] }) {
-  return <ul className="space-y-2 rounded-2xl bg-primary p-6 text-primary-foreground shadow-md">{items.map((i) => <li key={i}>• {i}</li>)}</ul>;
-}
-
 export function Outreach() {
   const items = [
-    { t: "FLL Mentoring", l: ["STEM demos for elementary students", "Hands-on robotics activities", "Career talks with mentors", "Interactive coding sessions"] },
-    { t: "Community STEM", l: ["Library demonstrations", "Science fair participation", "Community center workshops", "Public robot showcases"] },
-    { t: "Team Support", l: ["Rookie team support", "Technical guidance sessions", "Strategy workshops", "Resource sharing"] },
+    { title: "Team support", icon: Users },
+    { title: "Python Workshops", icon: Lightbulb },
+    { title: "STEM Camps", icon: Sparkles },
   ];
   return (
     <Section alt>
       <SectionHead title="Our" accent="Outreach" sub="We're committed to inspiring the next generation of innovators through community engagement and STEM education." />
       <div className="grid gap-8 md:grid-cols-3">
         {items.map((i) => (
-          <div key={i.t} className="space-y-4">
-            <div className="rounded-2xl bg-card p-4 shadow-md"><div className="flex aspect-square items-center justify-center rounded-xl bg-muted text-muted-foreground">Photo</div></div>
-            <h3 className="text-center font-display text-xl font-bold">{i.t}</h3>
-            <OrangeList items={i.l} />
-          </div>
+          <section key={i.title} className="flex flex-col items-center gap-6 rounded-2xl border border-primary/20 bg-card px-6 py-12 shadow-md">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 text-primary"><i.icon className="h-8 w-8" aria-hidden="true" /></div>
+            <h3 className="text-center font-display text-xl font-bold">{i.title}</h3>
+          </section>
         ))}
       </div>
     </Section>
