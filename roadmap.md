@@ -3,7 +3,10 @@
 - [x] Update Outreach to Team support, Python Workshops, and STEM Camps.
 - [x] Add the uploaded STEM Camps photo.
 - [x] Add the uploaded Python Workshops photo.
-- [ ] Add the Team support photo — waiting for user upload.
+- [x] Add the Team support photo.
+- [x] Add the supplied Outreach descriptions as bullet points below each photo.
+- [x] Match both robot sections to the reference with static pictures and numbered subsystem lists.
+- [ ] Verify Outreach and both robot presentations on desktop and phone.
 
 - [x] Replace the interactive robot viewers with static pictures.
 - [x] Remove zoom, pan, drag, and callout controls from both robot sections.

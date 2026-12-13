@@ -22,6 +22,7 @@ import srivanthPhoto from "@/assets/team/srivanth.png.asset.json";
 import ftcScoutLogo from "@/assets/ftc-scout-glyph.png.asset.json";
 import stemCampsPhoto from "@/assets/outreach/stem-camps.jpg.asset.json";
 import pythonWorkshopsPhoto from "@/assets/outreach/python-workshops.jpg.asset.json";
+import teamSupportPhoto from "@/assets/outreach/team-support.jpeg.asset.json";
 
 const nav = [
   { to: "/", hash: "about", label: "About" },
@@ -228,24 +229,48 @@ export function PastSeasons() {
   );
 }
 
+const outreachPrograms = [
+  {
+    title: "Team support", photo: teamSupportPhoto.url, alt: "Slingshot mentoring rookie FTC teams", width: 1920, height: 1440,
+    bullets: [
+      "Helped rookie teams get started with FTC.",
+      "Guided and mentored teams as they built starter bots and helped them modify their robots.",
+      "Provided parts lists and introductions to CAD and software.",
+    ],
+  },
+  {
+    title: "Python Workshops", photo: pythonWorkshopsPhoto.url, alt: "Students learning at computers during a Python workshop", width: 1920, height: 1081,
+    bullets: [
+      "Created our own four-week curriculum, kid2kid cs, to teach Python to children ages 8–12.",
+      "Featured at Austin Public Library.",
+      "Held independent Zoom sessions.",
+    ],
+  },
+  {
+    title: "STEM Camps", photo: stemCampsPhoto.url, alt: "Children building LEGO robots at a STEM camp", width: 1920, height: 1280,
+    bullets: [
+      "Collaborated with Westwood Robotics to teach core STEM values to younger children.",
+      "Introduced children to FIRST values, FLL, and FTC.",
+      "Held a four-week camp called Robocamp.",
+      "Held four individual Mini Bots sessions to introduce children to STEM.",
+    ],
+  },
+];
+
 export function Outreach() {
-  const items = [
-    { title: "Team support", icon: Users },
-    { title: "Python Workshops", icon: Lightbulb, photo: pythonWorkshopsPhoto.url, alt: "Students learning at computers during a Python workshop", width: 1920, height: 1081 },
-    { title: "STEM Camps", icon: Sparkles, photo: stemCampsPhoto.url, alt: "Children building LEGO robots at a STEM camp", width: 1920, height: 1280 },
-  ];
   return (
     <Section alt>
       <SectionHead title="Our" accent="Outreach" sub="We're committed to inspiring the next generation of innovators through community engagement and STEM education." />
       <div className="grid gap-8 md:grid-cols-3">
-        {items.map((i) => (
-          <section key={i.title} className="flex flex-col items-center gap-6 rounded-2xl border border-primary/20 bg-card px-6 py-12 shadow-md">
-            {i.photo ? (
-              <img src={i.photo} alt={i.alt} width={i.width} height={i.height} fetchPriority="high" className="aspect-[3/2] w-full rounded-xl object-cover" />
-            ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 text-primary"><i.icon className="h-8 w-8" aria-hidden="true" /></div>
-            )}
-            <h3 className="text-center font-display text-xl font-bold">{i.title}</h3>
+        {outreachPrograms.map((i, index) => (
+          <section key={i.title} className="overflow-hidden rounded-2xl border border-primary/20 bg-card shadow-md">
+            <img src={i.photo} alt={i.alt} width={i.width} height={i.height} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} className="aspect-[3/2] w-full object-cover" />
+            <div className="space-y-5 p-6">
+              <h3 className="text-center font-display text-xl font-bold">{i.title}</h3>
+              <ul className="list-disc space-y-3 pl-5 text-sm leading-6 text-muted-foreground marker:text-glow">
+                {i.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>
+            </div>
           </section>
         ))}
       </div>
