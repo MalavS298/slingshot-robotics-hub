@@ -20,6 +20,7 @@ import ethanPhoto from "@/assets/team/ethan.png.asset.json";
 import daiwikPhoto from "@/assets/team/daiwik.png.asset.json";
 import srivanthPhoto from "@/assets/team/srivanth.png.asset.json";
 import ftcScoutLogo from "@/assets/ftc-scout-glyph.png.asset.json";
+import stemCampsPhoto from "@/assets/outreach/stem-camps.jpg.asset.json";
 
 const nav = [
   { to: "/", hash: "about", label: "About" },
@@ -230,7 +231,7 @@ export function Outreach() {
   const items = [
     { title: "Team support", icon: Users },
     { title: "Python Workshops", icon: Lightbulb },
-    { title: "STEM Camps", icon: Sparkles },
+    { title: "STEM Camps", icon: Sparkles, photo: stemCampsPhoto.url },
   ];
   return (
     <Section alt>
@@ -238,7 +239,11 @@ export function Outreach() {
       <div className="grid gap-8 md:grid-cols-3">
         {items.map((i) => (
           <section key={i.title} className="flex flex-col items-center gap-6 rounded-2xl border border-primary/20 bg-card px-6 py-12 shadow-md">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 text-primary"><i.icon className="h-8 w-8" aria-hidden="true" /></div>
+            {i.photo ? (
+              <img src={i.photo} alt="Children building LEGO robots at a STEM camp" width={1920} height={1280} fetchPriority="high" className="aspect-[3/2] w-full rounded-xl object-cover" />
+            ) : (
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 text-primary"><i.icon className="h-8 w-8" aria-hidden="true" /></div>
+            )}
             <h3 className="text-center font-display text-xl font-bold">{i.title}</h3>
           </section>
         ))}

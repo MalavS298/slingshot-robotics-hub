@@ -1,7 +1,8 @@
 # Tasks
 
 - [x] Update Outreach to Team support, Python Workshops, and STEM Camps.
-- [ ] Add real photos for each Outreach section — waiting for user uploads from Google Photos.
+- [x] Add the uploaded STEM Camps photo.
+- [ ] Add Team support and Python Workshops photos — waiting for user uploads.
 
 - [x] Replace the interactive robot viewers with static pictures.
 - [x] Remove zoom, pan, drag, and callout controls from both robot sections.
