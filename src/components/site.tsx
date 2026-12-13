@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Check, Heart, Users, Lightbulb, Target, Mail, MapPin, ChevronDown, Crown, Medal, Sparkles, Trophy, Instagram, type LucideIcon } from "lucide-react";
-import { RobotExplorer } from "@/components/robot-explorer";
+import { RobotImage } from "@/components/robot-image";
 
 import saanviPhoto from "@/assets/team/saanvi.png.asset.json";
 import anaishaPhoto from "@/assets/team/anaisha.png.asset.json";
@@ -153,7 +153,7 @@ export function Robot() {
   return (
     <Section id="robot">
       <SectionHead eyebrow="Inside the machine" title="Meet Our Robot" sub="BIOBUZZ · 2026–2027 Season" />
-      <RobotExplorer />
+      <RobotImage />
     </Section>
   );
 }
@@ -221,7 +221,7 @@ export function PastSeasons() {
   return (
     <Section alt>
       <SectionHead title="Past" accent="Seasons" sub="DECODE · 2025–2026 Season" />
-      <RobotExplorer robot="decode" />
+      <RobotImage robot="decode" />
     </Section>
   );
 }

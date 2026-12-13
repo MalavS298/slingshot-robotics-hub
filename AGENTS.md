@@ -29,5 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep current and past robots in one configurable, single-image explorer with shared pan, zoom, and callout behavior so both sections stay consistent.
-- Render season achievements from one season-indexed collection on the dedicated Awards route, separate from robot explorers, to keep award records consistent.
+- Show each robot as one static picture from a shared configurable component, with no pan, zoom, or callout interaction, so the current and past seasons stay consistent.
+- Render season achievements from one season-indexed collection on the dedicated Awards route, separate from robot sections, to keep award records consistent.

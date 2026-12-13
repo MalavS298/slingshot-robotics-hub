@@ -1,5 +1,9 @@
 # Tasks
 
+- [x] Replace the interactive robot viewers with static pictures.
+- [x] Remove zoom, pan, drag, and callout controls from both robot sections.
+- [x] Verify both robot sections on desktop and mobile.
+
 - [x] Create an Awards page for DECODE, INTO THE DEEP, and CENTERSTAGE.
 - [x] Add Awards to navigation and remove awards from the Past Seasons card.
 - [x] Verify award results and navigation on desktop and mobile.
