@@ -3,26 +3,6 @@ import type { ReactNode } from "react";
 import { Check, Heart, Users, Lightbulb, Target, Mail, MapPin, ChevronDown, Crown, Medal, Sparkles, Trophy, Instagram, type LucideIcon } from "lucide-react";
 import { RobotImage } from "@/components/robot-image";
 
-import saanviPhoto from "@/assets/team/saanvi.png.asset.json";
-import anaishaPhoto from "@/assets/team/anaisha.png.asset.json";
-import nihalPhoto from "@/assets/team/nihal.png.asset.json";
-import saatvikPhoto from "@/assets/team/saatvik.png.asset.json";
-import saiPhoto from "@/assets/team/sai.png.asset.json";
-import pranayPhoto from "@/assets/team/pranay.png.asset.json";
-import eshaannPhoto from "@/assets/team/eshaann.png.asset.json";
-import malavPhoto from "@/assets/team/malav.png.asset.json";
-import benoitPhoto from "@/assets/team/benoit.png.asset.json";
-import taheemPhoto from "@/assets/team/taheem.png.asset.json";
-import tarunPhoto from "@/assets/team/tarun.png.asset.json";
-import kevinPhoto from "@/assets/team/kevin.png.asset.json";
-import evanPhoto from "@/assets/team/evan.png.asset.json";
-import ethanPhoto from "@/assets/team/ethan.png.asset.json";
-import daiwikPhoto from "@/assets/team/daiwik.png.asset.json";
-import srivanthPhoto from "@/assets/team/srivanth.png.asset.json";
-import ftcScoutLogo from "@/assets/ftc-scout-glyph.png.asset.json";
-import stemCampsPhoto from "@/assets/outreach/stem-camps.jpg.asset.json";
-import pythonWorkshopsPhoto from "@/assets/outreach/python-workshops.jpg.asset.json";
-import teamSupportPhoto from "@/assets/outreach/team-support.jpeg.asset.json";
 
 const nav = [
   { to: "/", hash: "about", label: "About" },
@@ -231,7 +211,7 @@ export function PastSeasons() {
 
 const outreachPrograms = [
   {
-    title: "Team support", photo: teamSupportPhoto.url, alt: "Slingshot mentoring rookie FTC teams", width: 1920, height: 1440,
+    title: "Team support", photo: "/images/outreach/team-support.jpeg", alt: "Slingshot mentoring rookie FTC teams", width: 1920, height: 1440,
     bullets: [
       "Helped rookie teams get started with FTC.",
       "Guided and mentored teams as they built starter bots and helped them modify their robots.",
@@ -239,7 +219,7 @@ const outreachPrograms = [
     ],
   },
   {
-    title: "Python Workshops", photo: pythonWorkshopsPhoto.url, alt: "Students learning at computers during a Python workshop", width: 1920, height: 1081,
+    title: "Python Workshops", photo: "/images/outreach/python-workshops.jpg", alt: "Students learning at computers during a Python workshop", width: 1920, height: 1081,
     bullets: [
       "Created our own four-week curriculum, kid2kid cs, to teach Python to children ages 8–12.",
       "Featured at Austin Public Library.",
@@ -247,7 +227,7 @@ const outreachPrograms = [
     ],
   },
   {
-    title: "STEM Camps", photo: stemCampsPhoto.url, alt: "Children building LEGO robots at a STEM camp", width: 1920, height: 1280,
+    title: "STEM Camps", photo: "/images/outreach/stem-camps.jpg", alt: "Children building LEGO robots at a STEM camp", width: 1920, height: 1280,
     bullets: [
       "Collaborated with Westwood Robotics to teach core STEM values to younger children.",
       "Introduced children to FIRST values, FLL, and FTC.",
@@ -322,22 +302,22 @@ export function Sponsorship() {
 }
 
 export const teamMembers = [
-  { name: "Saanvi", category: "Hardware", photo: saanviPhoto.url, x: 200, y: 100, labelSide: "left" },
-  { name: "Anaisha", category: "Hardware", photo: anaishaPhoto.url, x: 245, y: 255, labelSide: "left" },
-  { name: "Nihal", category: "Hardware", photo: nihalPhoto.url, x: 290, y: 410, labelSide: "left" },
-  { name: "Saatvik", category: "Hardware", photo: saatvikPhoto.url, x: 335, y: 565, labelSide: "left" },
-  { name: "Kevin", category: "Hardware", photo: kevinPhoto.url, x: 380, y: 720, labelSide: "left" },
-  { name: "Pranay", category: "Hardware", photo: pranayPhoto.url, x: 425, y: 875, labelSide: "left" },
-  { name: "Srivanth", category: "Hardware", photo: srivanthPhoto.url, x: 470, y: 1030, labelSide: "left" },
-  { name: "Eshaann", category: "Software", photo: eshaannPhoto.url, x: 1000, y: 100, labelSide: "right" },
-  { name: "Malav", category: "Software", photo: malavPhoto.url, x: 928, y: 286, labelSide: "right" },
-  { name: "Benoit", category: "Software", photo: benoitPhoto.url, x: 856, y: 472, labelSide: "right" },
-  { name: "Taheem", category: "Software", photo: taheemPhoto.url, x: 784, y: 658, labelSide: "right" },
-  { name: "Tarun", category: "Software", photo: tarunPhoto.url, x: 712, y: 844, labelSide: "right" },
-  { name: "Sai", category: "Software", photo: saiPhoto.url, x: 640, y: 1030, labelSide: "right" },
-  { name: "Evan", category: "Outreach", photo: evanPhoto.url, x: 555, y: 1270, labelSide: "right" },
-  { name: "Ethan", category: "Outreach", photo: ethanPhoto.url, x: 555, y: 1480, labelSide: "left" },
-  { name: "Daiwik", category: "Outreach", photo: daiwikPhoto.url, x: 555, y: 1690, labelSide: "right" },
+  { name: "Saanvi", category: "Hardware", photo: "/images/team/saanvi.png", x: 200, y: 100, labelSide: "left" },
+  { name: "Anaisha", category: "Hardware", photo: "/images/team/anaisha.png", x: 245, y: 255, labelSide: "left" },
+  { name: "Nihal", category: "Hardware", photo: "/images/team/nihal.png", x: 290, y: 410, labelSide: "left" },
+  { name: "Saatvik", category: "Hardware", photo: "/images/team/saatvik.png", x: 335, y: 565, labelSide: "left" },
+  { name: "Kevin", category: "Hardware", photo: "/images/team/kevin.png", x: 380, y: 720, labelSide: "left" },
+  { name: "Pranay", category: "Hardware", photo: "/images/team/pranay.png", x: 425, y: 875, labelSide: "left" },
+  { name: "Srivanth", category: "Hardware", photo: "/images/team/srivanth.png", x: 470, y: 1030, labelSide: "left" },
+  { name: "Eshaann", category: "Software", photo: "/images/team/eshaann.png", x: 1000, y: 100, labelSide: "right" },
+  { name: "Malav", category: "Software", photo: "/images/team/malav.png", x: 928, y: 286, labelSide: "right" },
+  { name: "Benoit", category: "Software", photo: "/images/team/benoit.png", x: 856, y: 472, labelSide: "right" },
+  { name: "Taheem", category: "Software", photo: "/images/team/taheem.png", x: 784, y: 658, labelSide: "right" },
+  { name: "Tarun", category: "Software", photo: "/images/team/tarun.png", x: 712, y: 844, labelSide: "right" },
+  { name: "Sai", category: "Software", photo: "/images/team/sai.png", x: 640, y: 1030, labelSide: "right" },
+  { name: "Evan", category: "Outreach", photo: "/images/team/evan.png", x: 555, y: 1270, labelSide: "right" },
+  { name: "Ethan", category: "Outreach", photo: "/images/team/ethan.png", x: 555, y: 1480, labelSide: "left" },
+  { name: "Daiwik", category: "Outreach", photo: "/images/team/daiwik.png", x: 555, y: 1690, labelSide: "right" },
 
 ] as const;
 
@@ -429,7 +409,7 @@ export function Contact() {
             {socialLinks.map((link) => (
               <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold text-primary-foreground shadow-md transition hover:brightness-110 ${link.className}`}>
                 {link.icon === "ftc-scout" ? (
-                  <img src={ftcScoutLogo.url} alt="" className="h-4 w-auto" />
+                  <img src={"/images/ftc-scout-glyph.png"} alt="" className="h-4 w-auto" />
                 ) : (
                   <Instagram className="h-4 w-4" />
                 )}

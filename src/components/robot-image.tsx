@@ -1,5 +1,3 @@
-import biobuzzImage from "@/assets/robot-side-right-clean.png.asset.json";
-import decodeImage from "@/assets/decode-robot.png.asset.json";
 
 type RobotConfig = { season: string; game: string; image: string; alt: string; systems: readonly string[] };
 
@@ -7,14 +5,14 @@ export const robotConfigs: Record<"biobuzz" | "decode", RobotConfig> = {
   biobuzz: {
     season: "2026–27",
     game: "BIOBUZZ",
-    image: biobuzzImage.url,
+    image: "/images/robot-side-right-clean.png",
     alt: "Slingshot #20240 BIOBUZZ competition robot",
     systems: ["Mecanum Drivetrain", "Turret", "Deployable Ramp", "Butterfly Drivetrain", "Intake + Transfer", "Ball Blocker", "Ball Blocker Lights"],
   },
   decode: {
     season: "2025–26",
     game: "DECODE",
-    image: decodeImage.url,
+    image: "/images/decode-robot.png",
     alt: "Slingshot #20240 DECODE competition robot",
     systems: ["Intake", "Mecanum Drivetrain", "Custom Ball Blocker", "Shooter"],
   },

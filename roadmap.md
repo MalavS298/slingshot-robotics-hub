@@ -1,5 +1,8 @@
 # Tasks
 
+- [x] Make pictures work on Vercel by shipping the image files in the repository.
+- [x] Verify every page's pictures load from public/images with no CDN references.
+
 - [x] Update Outreach to Team support, Python Workshops, and STEM Camps.
 - [x] Add the uploaded STEM Camps photo.
 - [x] Add the uploaded Python Workshops photo.
