@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Show each robot as one static picture from a shared configurable component without pan or zoom, so current and past seasons stay consistent.
+- Apply the shared robot portrait outline and purple glow only to the image, so subsystem markers remain crisp and both seasons have the same visual treatment.
 - Keep subsystem names, descriptions, and image-relative marker positions in the shared season configuration; square markers and numbered list buttons select the same information panel so both presentations stay synchronized.
 - Render season achievements from one season-indexed collection on the dedicated Awards route, separate from robot sections, to keep award records consistent.
 - Keep app images as real files under `public/images/` referenced by root-relative paths, so the repository deploys on any host instead of relying on Lovable's asset CDN.

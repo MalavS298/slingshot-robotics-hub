@@ -61,7 +61,7 @@ export function RobotImage({ robot = "biobuzz" }: { robot?: "biobuzz" | "decode"
             loading="lazy"
             width={config.width}
             height={config.height}
-            className="block h-auto w-full select-none"
+            className="robot-portrait block h-auto w-full select-none"
           />
           {ready && config.systems.map((system, index) => (
             <button
