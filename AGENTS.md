@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Show each robot as one static picture from a shared configurable component, with no pan, zoom, or callout interaction, so the current and past seasons stay consistent.
-- Keep robot subsystem names in the shared season configuration and present them as a static numbered list beside the picture, so both robot layouts follow the same reference without invented descriptions.
+- Show each robot as one static picture from a shared configurable component without pan or zoom, so current and past seasons stay consistent.
+- Keep subsystem names, descriptions, and image-relative marker positions in the shared season configuration; square markers and numbered list buttons select the same information panel so both presentations stay synchronized.
 - Render season achievements from one season-indexed collection on the dedicated Awards route, separate from robot sections, to keep award records consistent.
 - Keep app images as real files under `public/images/` referenced by root-relative paths, so the repository deploys on any host instead of relying on Lovable's asset CDN.

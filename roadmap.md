@@ -1,5 +1,8 @@
 # Tasks
 
+- [x] Add clickable square subsystem markers and synchronized descriptions to both static robot pictures.
+- [x] Remove BIOBUZZ's Butterfly Drivetrain and separate lights entry; describe the lights under Ball Blocker.
+- [x] Verify markers, selection, and static images on desktop and phone.
 - [x] Make pictures work on Vercel by shipping the image files in the repository.
 - [x] Verify every page's pictures load from public/images with no CDN references.
 
@@ -9,7 +12,7 @@
 - [x] Add the Team support photo.
 - [x] Add the supplied Outreach descriptions as bullet points below each photo.
 - [x] Match both robot sections to the reference with static pictures and numbered subsystem lists.
-- [ ] Verify Outreach and both robot presentations on desktop and phone.
+- [x] Verify Outreach and both robot presentations on desktop and phone.
 
 - [x] Replace the interactive robot viewers with static pictures.
 - [x] Remove zoom, pan, drag, and callout controls from both robot sections.
